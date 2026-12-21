@@ -19,3 +19,13 @@ Please do not open a public GitHub issue for security reports.
 - Security headers (X-Frame-Options, nosniff, Referrer-Policy) are set globally.
 - `/admin` is protected both by middleware and by per-page/per-action session
   checks (defense in depth).
+
+## Dependency scanning
+
+`.github/workflows/trivy.yml` runs Trivy on every pull request, on pushes to `main`, and weekly.
+Any MEDIUM, HIGH or CRITICAL finding fails the check, including development dependencies.
+There is no Docker image in this project (it deploys to Vercel), so only the repository is scanned.
+
+`package.json` overrides the `postcss` version used by `next` 15, because `next` pins 8.4.31,
+which has known vulnerabilities. Remove the override after moving to a `next` release that
+ships a fixed `postcss`.
